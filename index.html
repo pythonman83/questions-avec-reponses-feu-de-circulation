@@ -1,0 +1,2408 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Guide de préparation REMN 2025 avec 31 questions et réponses pour réussir votre passage devant le jury.">
+    <meta name="keywords" content="REMN 2025, préparation, questions, réponses, Arduino, projet technique, pédagogie, animation, gestion">
+    <meta name="author" content="Jean-Claude Lugo, formateur et expert en Arduino chez MODE 83, centre de formation du numérique et des inovation, Draguignan, France">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="French">
+    <meta name="revisit-after" content="7 days">
+    <meta name="theme-color" content="#00979D">
+
+    <link rel="shortcut icon" href="images/favicon.png" type="image/x-icon">
+
+    <title> Questions et réponses feu tricolre de circulation</title>
+    
+    <!-- Bootstrap 5.3.0 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #00979D;
+            --secondary-color: #FF6B6B;
+            --accent-color: #4ECDC4;
+            --dark-bg: #1a1a2e;
+            --light-bg: #f8f9fa;
+            --text-dark: #2d3436;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to bottom, #ffffff, #f0f4f8);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+        
+        /* Header */
+        .header {
+            background: var(--gradient-1);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header p {
+            font-size: 1.5rem;
+            opacity: 0.95;
+        }
+        
+        /* Stats Container */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .stat-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: var(--text-dark);
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+        
+        /* Navigation */
+        .nav-categories {
+            background: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-categories .nav-link {
+            color: var(--text-dark);
+            font-weight: 600;
+            padding: 0.8rem 1.5rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            margin: 0 0.3rem;
+        }
+        
+        .nav-categories .nav-link:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .nav-categories .nav-link.active {
+            background: var(--gradient-1);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        /* Container */
+        .main-container {
+            padding: 3rem 0;
+        }
+        
+        /* Section Title */
+        .section-header {
+            margin: 3rem 0 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--primary-color);
+        }
+        
+        .section-header h2 {
+            font-family: 'Roboto Slab', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .section-header .icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        /* Question Card */
+        .question-card {
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border-left: 5px solid transparent;
+        }
+        
+        .question-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+            border-left-color: var(--primary-color);
+        }
+        
+        .question-header {
+            background: var(--light-bg);
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .question-header:hover {
+            background: #e9ecef;
+        }
+        
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex: 1;
+        }
+        
+        .question-number {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+        
+        .toggle-icon {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            transition: transform 0.3s ease;
+        }
+        
+        .question-card.active .toggle-icon {
+            transform: rotate(180deg);
+        }
+        
+        .answer-body {
+            padding: 2rem;
+            display: none;
+            border-top: 1px solid #e9ecef;
+            background: #fafbfc;
+        }
+        
+        .question-card.active .answer-body {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .answer-body h5 {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .answer-body p {
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+        
+        .answer-body ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .answer-body li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+        
+        .answer-body strong {
+            color: var(--primary-color);
+        }
+        
+        /* Tip Box */
+        .tip-box {
+            background: linear-gradient(135deg, #fff5e6 0%, #ffe0b2 100%);
+            border-left: 4px solid var(--warning-color);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+        }
+        
+        .tip-box strong {
+            color: #f57c00;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Key Points */
+        .key-points {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-left: 4px solid var(--success-color);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+        }
+        
+        .key-points strong {
+            color: #2e7d32;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Warning Box */
+        .warning-box {
+            background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+            border-left: 4px solid var(--secondary-color);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+        }
+        
+        .warning-box strong {
+            color: #c62828;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Action Buttons */
+        .action-buttons {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            z-index: 999;
+        }
+        
+        .action-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            background: var(--gradient-1);
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .action-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--dark-bg);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 4rem;
+        }
+        
+        /* Print Styles */
+        @media print {
+            .nav-categories,
+            .action-buttons,
+            .no-print {
+                display: none !important;
+            }
+            
+            .question-card {
+                page-break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #dee2e6;
+            }
+            
+            .answer-body {
+                display: block !important;
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                bottom: 1rem;
+                right: 1rem;
+            }
+            
+            .nav-categories .nav-link {
+                font-size: 0.9rem;
+                padding: 0.6rem 1rem;
+            }
+        }
+
+        /* ============================================
+   BARRE DE DÉFILEMENT PERSONNALISÉE - CHROME
+   ============================================ */
+
+/* Largeur de la scrollbar */
+::-webkit-scrollbar {
+    width: 14px;
+}
+
+/* Fond de la scrollbar (track) */
+::-webkit-scrollbar-track {
+    background: linear-gradient(to bottom, 
+        #f8f9fa 0%, 
+        #e9ecef 50%, 
+        #f0f4f8 100%);
+    border-radius: 10px;
+    border: 1px solid rgba(0, 151, 157, 0.1);
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Poignée de la scrollbar (thumb) */
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, 
+        #667eea 0%, 
+        #764ba2 50%, 
+        #00979D 100%);
+    border-radius: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 
+        0 2px 10px rgba(102, 126, 234, 0.4),
+        inset 0 0 10px rgba(255, 255, 255, 0.2);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Effet au survol de la poignée */
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, 
+        #00979D 0%, 
+        #4ECDC4 50%, 
+        #667eea 100%);
+    border-color: rgba(255, 255, 255, 0.5);
+    box-shadow: 
+        0 4px 20px rgba(0, 151, 157, 0.6),
+        inset 0 0 15px rgba(255, 255, 255, 0.3);
+    transform: scaleY(1.05);
+}
+
+/* Effet lors du clic/drag */
+::-webkit-scrollbar-thumb:active {
+    background: linear-gradient(135deg, 
+        #FF6B6B 0%, 
+        #f5576c 50%, 
+        #764ba2 100%);
+    border-color: rgba(255, 255, 255, 0.7);
+    box-shadow: 
+        0 2px 10px rgba(255, 107, 107, 0.8),
+        inset 0 0 20px rgba(255, 255, 255, 0.4);
+    transform: scaleY(0.95);
+}
+
+/* Coins de la scrollbar (si visible) */
+::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+/* Animation de pulsation */
+@keyframes scrollbar-pulse {
+    0%, 100% {
+        box-shadow: 
+            0 2px 10px rgba(102, 126, 234, 0.4),
+            inset 0 0 10px rgba(255, 255, 255, 0.2);
+    }
+    50% {
+        box-shadow: 
+            0 4px 20px rgba(0, 151, 157, 0.6),
+            inset 0 0 15px rgba(255, 255, 255, 0.3);
+    }
+}
+
+/* Appliquer l'animation au scroll (optionnel - peut être activé en ajoutant la classe) */
+.animated-scrollbar::-webkit-scrollbar-thumb {
+    animation: scrollbar-pulse 2s ease-in-out infinite;
+}
+
+/* Version alternative avec effet glow animé */
+@keyframes scrollbar-glow {
+    0%, 100% {
+        box-shadow: 
+            0 0 5px rgba(102, 126, 234, 0.5),
+            0 0 10px rgba(102, 126, 234, 0.3),
+            inset 0 0 10px rgba(255, 255, 255, 0.2);
+    }
+    50% {
+        box-shadow: 
+            0 0 15px rgba(0, 151, 157, 0.8),
+            0 0 25px rgba(78, 205, 196, 0.5),
+            inset 0 0 15px rgba(255, 255, 255, 0.4);
+    }
+}
+
+/* Scrollbar avec effet néon (à ajouter au body si souhaité) */
+body.neon-scroll::-webkit-scrollbar-thumb {
+    animation: scrollbar-glow 3s ease-in-out infinite;
+}
+
+/* Variante colorée arc-en-ciel */
+@keyframes rainbow-scroll {
+    0% {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    25% {
+        background: linear-gradient(135deg, #00979D 0%, #4ECDC4 100%);
+    }
+    50% {
+        background: linear-gradient(135deg, #FF6B6B 0%, #f5576c 100%);
+    }
+    75% {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    }
+    100% {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+}
+
+/* Scrollbar arc-en-ciel (à ajouter au body si souhaité) */
+body.rainbow-scroll::-webkit-scrollbar-thumb {
+    animation: rainbow-scroll 6s linear infinite;
+}
+
+/* ============================================
+   STYLES OPTIONNELS À ACTIVER
+   ============================================ */
+
+/* Pour activer l'animation de pulsation, ajoutez cette classe au body :
+   <body class="animated-scrollbar">
+*/
+
+/* Pour activer l'effet néon, ajoutez cette classe au body :
+   <body class="neon-scroll">
+*/
+
+/* Pour activer l'effet arc-en-ciel, ajoutez cette classe au body :
+   <body class="rainbow-scroll">
+*/
+    </style>
+
+</head>
+
+<body>
+    
+    <!-- Header -->
+    <div class="header">
+        <div class="container">
+            <h1><i class="fas fa-book-open me-3"></i>Guide de préparation Arduino feu de circulation REMN 2025</h1>
+            <p>31 questions avec réponses attendues pour réussir votre passage devant le jury</p>
+        </div>
+    </div>
+    
+    <!-- Main Container -->
+    <div class="container main-container">
+        
+        <!-- Stats -->
+        <div class="stats-container">
+            <div class="stat-box">
+                <div class="stat-number">31</div>
+                <div class="stat-label">Questions détaillées</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">3</div>
+                <div class="stat-label">Catégories</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Préparé pour réussir</div>
+            </div>
+        </div>
+        
+        <!-- Navigation -->
+        <div class="nav-categories">
+            <div class="container">
+                <nav class="nav nav-pills justify-content-center flex-wrap">
+                    <a class="nav-link active" href="#projet">Projet technique</a>
+                    <a class="nav-link" href="#demarche">Démarche pédagogique</a>
+                    <a class="nav-link" href="#animation">Animation & gestion</a>
+                </nav>
+            </div>
+        </div>
+        
+        <!-- Section 1: Projet technique -->
+        <section id="projet">
+            <div class="section-header">
+                <h2>
+                    <span class="icon"><i class="fas fa-microchip"></i></span>
+                    Projet technique et Arduino
+                </h2>
+            </div>
+            
+            <!-- Question 1 -->
+            <div class="question-card active">
+                <div class="question-header" onclick="toggleAnswer(this)">
+                    <div class="question-text">
+                        <span class="question-number">1</span>
+                        Présentez votre projet en 2 minutes
+                    </div>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="answer-body">
+                    <h5><i class="fas fa-lightbulb me-2"></i>Réponse attendue :</h5>
+                    <p>
+                        Mon projet consiste en la création d'un <strong>système de feux de circulation intelligent avec Arduino Uno</strong>. Il comprend :
+                    </p>
+                    <ul>
+                        <li><strong>Des feux tricolores pour les voitures</strong> (rouge, jaune, vert)</li>
+                        <li><strong>Des feux pour les piétons</strong> (rouge, jaune, vert)</li>
+                        <li><strong>Un bouton-poussoir</strong> pour demander le passage piéton</li>
+                        <li><strong>Une logique de programmation</strong> qui gère les transitions de manière sécurisée</li>
+                    </ul>
+                    <p>
+                        L'objectif pédagogique est d'<strong>initier les jeunes (adolescents) à l'électronique et à la programmation</strong> 
+                        de manière ludique et concrète, en recréant un objet qu'ils voient tous les jours dans la rue. Ce projet allie 
+                        apprentissage technique et approche concrète du monde réel.
+                    </p>
+                    <div class="tip-box">
+                        <strong><i class="fas fa-star me-2"></i>Conseil :</strong>
+                        <p>Soyez enthousiaste ! Montrez votre passion pour le projet. Ayez un support visuel (présentation, 
+                        photo du montage) et si possible, apportez le montage physique fonctionnel. Une démonstration en direct 
+                        vaut mieux que mille mots.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 2 -->
+            <div class="question-card">
+                <div class="question-header" onclick="toggleAnswer(this)">
+                    <div class="question-text">
+                        <span class="question-number">2</span>
+                        Pourquoi avoir choisi Arduino plutôt qu'une autre technologie ?
+                    </div>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="answer-body">
+                    <h5><i class="fas fa-lightbulb me-2"></i>Réponse attendue :</h5>
+                    <p>
+                        Arduino n'est pas dépassé, il est <strong>mature</strong> - nuance importante. Et cette maturité est 
+                        un atout pour l'apprentissage :
+                    </p>
+                    <ul>
+                        <li><strong>Accessibilité :</strong> Prix abordable (moins de 20€ pour un kit de base), disponible partout</li>
+                        <li><strong>Documentation abondante :</strong> Des milliers de tutoriels, forums actifs, communauté mondiale</li>
+                        <li><strong>Facilité d'utilisation :</strong> IDE simple, langage proche du C++ mais simplifié</li>
+                        <li><strong>Pédagogique :</strong> Conçu à l'origine pour des étudiants en design, donc orienté apprentissage</li>
+                        <li><strong>Écosystème riche :</strong> Bibliothèques nombreuses, composants compatibles variés</li>
+                        <li><strong>Porte d'entrée :</strong> Une fois Arduino maîtrisé, passer à Raspberry Pi, ESP32 ou MicroPython devient facile</li>
+                    </ul>
+                    <p>
+                        Il ne s'agit pas d'être à la pointe de la technologie, mais de créer les <strong>conditions optimales 
+                        d'apprentissage</strong>. Arduino remplit parfaitement ce rôle.
+                    </p>
+                    <div class="key-points">
+                        <strong><i class="fas fa-check-circle me-2"></i>Point clé :</strong>
+                        <p>Arduino est le couteau suisse parfait pour débuter : assez simple pour ne pas décourager, 
+                        assez puissant pour créer des projets impressionnants.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 3 -->
+            <div class="question-card">
+                <div class="question-header" onclick="toggleAnswer(this)">
+                    <div class="question-text">
+                        <span class="question-number">3</span>
+                        Quels sont les composants essentiels de votre montage ?
+                    </div>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="answer-body">
+                    <h5><i class="fas fa-lightbulb me-2"></i>Réponse attendue :</h5>
+                    <p>Mon montage nécessite les composants suivants :</p>
+                    <div class="key-points">
+                        <strong><i class="fas fa-microchip me-2"></i>Composants électroniques :</strong>
+                        <ul>
+                            <li><strong>1 carte Arduino Uno</strong> - Le cerveau du système, microcontrôleur ATmega328P</li>
+                            <li><strong>6 LEDs</strong> - 3 pour les voitures (rouge, jaune, verte) + 3 pour les piétons</li>
+                            <li><strong>6 résistances de 220Ω</strong> - Pour limiter le courant et protéger les LEDs</li>
+                            <li><strong>1 bouton-poussoir</strong> - Pour simuler la demande de passage piéton</li>
+                            <li><strong>1 résistance de 10kΩ</strong> - Pour le pull-down du bouton</li>
+                            <li><strong>1 breadboard</strong> - Pour le câblage sans soudure</li>
+                            <li><strong>Des câbles jumpers</strong> - Pour les connexions</li>
+                            <li><strong>1 câble USB</strong> - Pour alimenter l'Arduino et téléverser le code</li>
+                        </ul>
+                    </div>
+                    <p>
+                        <strong>Coût total :</strong> Environ 15-20€ pour un kit complet, ce qui rend le projet très accessible.
+                    </p>
+                    <div class="tip-box">
+                        <strong><i class="fas fa-info-circle me-2"></i>Astuce :</strong>
+                        <p>Montrez que vous connaissez le rôle de chaque composant. Par exemple, expliquez pourquoi les 
+                        résistances sont nécessaires (protection des LEDs, stabilisation du bouton).</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 4 -->
+            <div class="question-card">
+                <div class="question-header" onclick="toggleAnswer(this)">
+                    <div class="question-text">
+                        <span class="question-number">4</span>
+                        Expliquez le rôle de la résistance dans votre circuit
+                    </div>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="answer-body">
+                    <h5><i class="fas fa-lightbulb me-2"></i>Réponse attendue :</h5>
+                    <p>
+                        Les résistances jouent deux rôles essentiels dans mon circuit :
+                    </p>
+                    <p><strong>1. Pour les LEDs (résistances de 220Ω) :</strong></p>
+                    <ul>
+                        <li><strong>Protection :</strong> Les LEDs sont fragiles et peuvent griller si elles reçoivent trop de courant</li>
+                        <li><strong>Limitation du courant :</strong> Arduino fournit 5V, mais une LED typique a besoin de 2-3V. 
+                        La résistance "consomme" le surplus de voltage</li>
+                        <li><strong>Calcul simple :</strong> Avec la loi d'Ohm (U = R × I), on calcule : (5V - 2V) / 0.02A ≈ 150Ω 
+                        → on prend 220Ω par sécurité</li>
+                    </ul>
+                    <p><strong>2. Pour le bouton (résistance de 10kΩ - Pull-down) :</strong></p>
+                    <ul>
+                        <li><strong>Stabilisation :</strong> Sans résistance, l'entrée Arduino "flotte" et donne des valeurs erratiques</li>
+                        <li><strong>État par défaut :</strong> La résistance tire l'entrée vers le GND (0V) quand le bouton n'est pas appuyé</li>
+                        <li><strong>Valeur élevée :</strong> 10kΩ pour limiter le courant quand le bouton est pressé</li>
+                    </ul>
+                    <div class="key-points">
+                        <strong><i class="fas fa-lightbulb me-2"></i>Analogie pédagogique :</strong>
+                        <p>Pour expliquer aux jeunes : "La résistance, c'est comme un régulateur de débit d'eau dans un tuyau. 
+                        Elle ralentit le flux d'électricité pour protéger les composants fragiles comme les LEDs."</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 5 -->
+            <div class="question-card">
+                <div class="question-header" onclick="toggleAnswer(this)">
+                    <div class="question-text">
+                        <span class="question-number">5</span>
+                        Comment fonctionne le système de feux tricolores dans votre code ?
+                    </div>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="answer-body">
+                    <h5><i class="fas fa-lightbulb me-2"></i>Réponse attendue :</h5>
+                    <p>
+                        Mon système fonctionne selon une <strong>logique séquentielle</strong> qui assure la sécurité :
+                    </p>
+                    <p><strong>Cycle normal (sans intervention du bouton) :</strong></p>
+                    <ul>
+                        <li><strong>État 1 :</strong> Voitures → VERT | Piétons → ROUGE (durée : 10 secondes)</li>
+                        <li><strong>État 2 :</strong> Voitures → JAUNE | Piétons → ROUGE (durée : 3 secondes) - Transition de sécurité</li>
+                        <li><strong>État 3 :</strong> Voitures → ROUGE | Piétons → VERT (durée : 8 secondes)</li>
+                        <li><strong>État 4 :</strong> Voitures → ROUGE | Piétons → JAUNE (durée : 2 secondes) - Prévenir la fin</li>
+                    </ul>
+                    <p><strong>Avec le bouton piéton :</strong></p>
+                    <ul>
+                        <li>Détection de l'appui via <code>digitalRead()</code></li>
+                        <li>Si appui détecté ET que les voitures sont au vert, on déclenche la transition</li>
+                        <li>On attend que le cycle soit à un point sécurisé (pas de changement brusque)</li>
+                    </ul>
+                    <div class="key-points">
+                        <strong><i class="fas fa-code me-2"></i>Structure du code :</strong>
+                        <ul>
+                            <li><strong>setup() :</strong> Initialise les pins en OUTPUT/INPUT</li>
+                            <li><strong>loop() :</strong> Boucle infinie qui gère les états</li>
+                            <li><strong>Fonctions personnalisées :</strong> changeFeux(), verifBouton()</li>
+                        </ul>
+                    </div>
+                    <p>
+                        L'important est de montrer que vous comprenez la <strong>logique de programmation</strong> et pas seulement 
+                        que vous avez copié-collé du code.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Question 6 -->
+            <div class="question-card">
+                <div class="question-header" onclick="toggleAnswer(this)">
+                    <div class="question-text">
+                        <span class="question-number">6</span>
+                        Qu'est-ce qu'une variable dans votre code ?
+                    </div>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="answer-body">
+                    <h5><i class="fas fa-lightbulb me-2"></i>Réponse attendue :</h5>
+                    <p>
+                        Une <strong>variable</strong>, c'est comme une <strong>boîte de rangement avec une étiquette</strong> 
+                        dans laquelle on peut stocker une information.
+                    </p>
+                    <p><strong>Dans mon projet, j'utilise plusieurs types de variables :</strong></p>
+                    <ul>
+                        <li><strong>Variables pour les pins :</strong>
+                            <br><code>int ledRougeVoiture = 8;</code>
+                            <br>→ Je stocke le numéro de la pin (8) dans une variable nommée "ledRougeVoiture"
+                            <br>→ Avantage : si je change le câblage, je modifie une seule ligne au lieu de tout le code
+                        </li>
+                        <li><strong>Variables pour les durées :</strong>
+                            <br><code>int dureeVert = 10000;</code>
+                            <br>→ Je stocke 10000 millisecondes (10 secondes)
+                            <br>→ Facile à modifier pour adapter la temporisation
+                        </li>
+                        <li><strong>Variables pour les états :</strong>
+                            <br><code>boolean boutonAppuye = false;</code>
+                            <br>→ Je stocke un état vrai/faux
+                        </li>
+                    </ul>
+                    <div class="key-points">
+                        <strong><i class="fas fa-graduation-cap me-2"></i>Analogie pédagogique :</strong>
+                        <p>
+                            "Imaginez une variable comme un casier dans un vestiaire. Le nom de la variable, c'est le numéro du 
+                            casier. Le contenu de la variable, c'est ce que vous rangez dedans. Vous pouvez changer ce qu'il y a 
+                            dans le casier, mais le numéro reste le même."
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 7 -->
+            <div class="question-card">
+                <div class="question-header" onclick="toggleAnswer(this)">
+                    <div class="question-text">
+                        <span class="question-number">7</span>
+                        Pourquoi utiliser delay() dans votre programme ?
+                    </div>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="answer-body">
+                    <h5><i class="fas fa-lightbulb me-2"></i>Réponse attendue :</h5>
+                    <p>
+                        La fonction <code>delay()</code> sert à <strong>mettre le programme en pause</strong> pendant un temps donné.
+                    </p>
+                    <p><strong>Pourquoi en ai-je besoin ?</strong></p>
+                    <ul>
+                        <li><strong>Temporisation des feux :</strong> Un feu vert doit rester allumé pendant 10 secondes, 
+                        pas juste un instant !</li>
+                        <li><strong>Temps exprimé en millisecondes :</strong> delay(5000) = pause de 5 secondes</li>
+                        <li><strong>Rythme humainement perceptible :</strong> Sans delay, les LEDs clignoteraient si vite 
+                        qu'on ne verrait rien</li>
+                    </ul>
+                    <p><strong>Exemple dans mon code :</strong></p>
+                    <pre style="background: #2d3436; color: #00ff00; padding: 1rem; border-radius: 8px; overflow-x: auto;">
+digitalWrite(ledVertVoiture, HIGH);  // Allume le feu vert
+digitalWrite(ledRougeVoiture, LOW);  // Éteint le feu rouge
+delay(10000);                        // Reste vert pendant 10 secondes</pre>
+                    <div class="warning-box">
+                        <strong><i class="fas fa-exclamation-triangle me-2"></i>Limitation à connaître :</strong>
+                        <p>
+                            Pendant un <code>delay()</code>, le programme est complètement bloqué. Il ne peut rien faire d'autre, 
+                            même pas détecter un appui sur le bouton ! C'est pourquoi dans des projets plus avancés, on utilise 
+                            <code>millis()</code> à la place. Mais pour débuter, <code>delay()</code> est parfait et simple à comprendre.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 8 -->
+            <div class="question-card">
+                <div class="question-header" onclick="toggleAnswer(this)">
+                    <div class="question-text">
+                        <span class="question-number">8</span>
+                        Comment testez-vous que votre montage fonctionne correctement ?
+                    </div>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="answer-body">
+                    <h5><i class="fas fa-lightbulb me-2"></i>Réponse attendue :</h5>
+                    <p>
+                        Je teste mon montage de manière <strong>progressive et méthodique</strong> :
+                    </p>
+                    <p><strong>Étape 1 - Tests unitaires (composant par composant) :</strong></p>
+                    <ul>
+                        <li>Je teste d'abord chaque LED individuellement avec un programme simple de clignotement</li>
+                        <li>Je vérifie que le bouton est bien détecté avec un programme de test basique</li>
+                        <li>J'utilise le <strong>moniteur série</strong> pour afficher des messages de debug</li>
+                    </ul>
+                    <p><strong>Étape 2 - Tests d'intégration :</strong></p>
+                    <ul>
+                        <li>Je teste le cycle complet des feux sans le bouton</li>
+                        <li>Je vérifie que les transitions sont fluides et logiques</li>
+                        <li>Je m'assure qu'il n'y a jamais deux feux verts en même temps (sécurité !)</li>
+                    </ul>
+                    <p><strong>Étape 3 - Tests fonctionnels :</strong></p>
+                    <ul>
+                        <li>Je teste l'interactivité : est-ce que le bouton déclenche bien le passage piéton ?</li>
+                        <li>Je vérifie que les temporisations correspondent à ce qui était prévu</li>
+                        <li>Je fais tester par quelqu'un d'autre pour avoir un regard neuf</li>
+                    </ul>
+                    <div class="tip-box">
+                        <strong><i class="fas fa-lightbulb me-2"></i>Conseil pédagogique :</strong>
+                        <p>
+                            Dans l'atelier, je montre aux participants l'importance du <strong>test progressif</strong>. 
+                            On ne monte pas tout d'un coup, on vérifie au fur et à mesure. C'est une compétence transférable 
+                            à tout projet technique.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 9 -->
+            <div class="question-card">
+                <div class="question-header" onclick="toggleAnswer(this)">
+                    <div class="question-text">
+                        <span class="question-number">9</span>
+                        Si une LED ne s'allume pas, comment procédez-vous ?
+                    </div>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="answer-body">
+                    <h5><i class="fas fa-lightbulb me-2"></i>Réponse attendue :</h5>
+                    <p>
+                        Le <strong>dépannage</strong> (ou "debugging") suit une démarche logique et progressive :
+                    </p>
+                    <p><strong>1. Vérifications physiques (hardware) :</strong></p>
+                    <ul>
+                        <li><strong>Polarité de la LED :</strong> La LED a-t-elle le bon sens ? (patte longue = +, patte courte = -)</li>
+                        <li><strong>LED grillée ?</strong> Tester la LED sur une autre pin ou avec une pile</li>
+                        <li><strong>Câblage :</strong> Tous les câbles sont-ils bien enfoncés dans le breadboard ?</li>
+                        <li><strong>Résistance :</strong> Est-elle bien connectée en série avec la LED ?</li>
+                        <li><strong>Alimentation :</strong> L'Arduino est-il bien alimenté ? Le câble USB est-il branché ?</li>
+                    </ul>
+                    <p><strong>2. Vérifications logicielles (software) :</strong></p>
+                    <ul>
+                        <li><strong>Bon numéro de pin :</strong> Le code utilise-t-il le bon numéro de pin ?</li>
+                        <li><strong>pinMode :</strong> Ai-je bien déclaré la pin en OUTPUT dans setup() ?</li>
+                        <li><strong>digitalWrite :</strong> Est-ce que j'appelle bien digitalWrite(pin, HIGH) ?</li>
+                        <li><strong>Code uploadé :</strong> Ai-je bien téléversé le dernier code modifié ?</li>
+                    </ul>
+                    <div class="key-points">
+                        <strong><i class="fas fa-tools me-2"></i>Méthode systématique :</strong>
+                        <p>
+                            Je procède toujours du plus simple au plus complexe :
+                            <br>1. Vérifier l'évidence (câble débranché, interrupteur...)
+                            <br>2. Isoler le problème (tester composant par composant)
+                            <br>3. Remplacer si nécessaire (LED, résistance...)
+                            <br>4. Demander de l'aide si bloqué (pair programming, forums)
+                        </p>
+                    </div>
+                    <div class="tip-box">
+                        <strong><i class="fas fa-graduation-cap me-2"></i>Approche pédagogique :</strong>
+                        <p>
+                            Dans l'atelier, je transforme le "problème" en <strong>opportunité d'apprentissage</strong>. 
+                            Les bugs ne sont pas des échecs, ce sont des énigmes à résoudre ! Cette posture positive est 
+                            essentielle pour éviter la frustration et développer la persévérance.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 10 -->
+            <div class="question-card">
+                <div class="question-header" onclick="toggleAnswer(this)">
+                    <div class="question-text">
+                        <span class="question-number">10</span>
+                        Quelles améliorations pourriez-vous apporter à votre projet ?
+                    </div>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="answer-body">
+                    <h5><i class="fas fa-lightbulb me-2"></i>Réponse attendue :</h5>
+                    <p>
+                        Les améliorations possibles sont nombreuses et montrent qu'il y a toujours place à l'innovation :
+                    </p>
+                    <p><strong>Améliorations techniques simples :</strong></p>
+                    <ul>
+                        <li><strong>Buzzer piéton :</strong> Ajouter un signal sonore pour les personnes malvoyantes</li>
+                        <li><strong>Compte à rebours :</strong> Afficher sur un écran LCD le temps restant avant le changement</li>
+                        <li><strong>Mode nuit :</strong> Feux clignotants orange après 22h (détecté par une photorésistance)</li>
+                        <li><strong>Priorité ambulance :</strong> Un bouton spécial qui passe tout au rouge instantanément</li>
+                    </ul>
+                    <p><strong>Améliorations pédagogiques :</strong></p>
+                    <ul>
+                        <li><strong>Plusieurs carrefours :</strong> Interconnecter 2 ou 3 systèmes pour gérer une intersection complexe</li>
+                        <li><strong>Capteur de présence :</strong> Utiliser un capteur infrarouge au lieu d'un bouton</li>
+                        <li><strong>Communication sans fil :</strong> Modules Bluetooth ou Wi-Fi pour synchroniser plusieurs feux</li>
+                        <li><strong>Gamification :</strong> Compteur de passages piétons, statistiques sur l'utilisation</li>
+                    </ul>
+                    <p><strong>Vers d'autres projets :</strong></p>
+                    <ul>
+                        <li>Passage à niveau de train</li>
+                        <li>Système de parking intelligent</li>
+                        <li>Domotique : contrôle de l'éclairage d'une maison</li>
+                        <li>Robot éviteur d'obstacles</li>
+                    </ul>
+                    <div class="key-points">
+                        <strong><i class="fas fa-rocket me-2"></i>L'important :</strong>
+                        <p>
+                            Montrer que vous voyez le projet comme un <strong>point de départ</strong>, pas une fin en soi. 
+                            C'est cette ouverture qui crée l'envie chez les participants de continuer à explorer après l'atelier.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+        </section>
+        
+        <!-- Section 2: Démarche pédagogique -->
+        <section id="demarche">
+            <div class="section-header">
+                <h2>
+                    <span class="icon"><i class="fas fa-chalkboard-teacher"></i></span>
+                    Démarche pédagogique et médiation
+                </h2>
+            </div>
+            
+            <!-- Question 11 -->
+            <div class="question-card">
+                <div class="question-header" onclick="toggleAnswer(this)">
+                    <div class="question-text">
+                        <span class="question-number">11</span>
+                        Quel est votre public cible pour cet atelier ?
+                    </div>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="answer-body">
+                    <h5><i class="fas fa-lightbulb me-2"></i>Réponse attendue :</h5>
+                    <p>
+                        Le public cible principal est les <strong>adolescents (12-18 ans)</strong>, mais le projet peut être 
+                        adapté à différents publics :
+                    </p>
+                    <ul>
+                        <li><strong>Adolescents (12-18 ans) :</strong> Public idéal - curiosité technologique forte, capacité 
+                        d'abstraction développée, besoin de projets concrets et valorisants</li>
+                        <li><strong>Enfants (8-12 ans) :</strong> Possible avec simplification du code et accompagnement 
+                        renforcé, focus sur l'aspect ludique</li>
+                        <li><strong>Adultes en reconversion :</strong> Comme introduction douce à la programmation et 
+                        l'électronique, avec des explications plus théoriques</li>
+                        <li><strong>Enseignants :</strong> Comme ressource pédagogique clé en main pour des cours de 
+                        technologie ou sciences</li>
+                    </ul>
+                    <p>
+                        <strong>Critères de sélection :</strong> Groupe de 6 à 12 participants maximum pour pouvoir accompagner 
+                        chacun. Niveau technique : aucun prérequis ! L'atelier est conçu pour être 100% accessible aux débutants.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Question 12 -->
+            <div class="question-card">
+                <div class="question-header" onclick="toggleAnswer(this)">
+                    <div class="question-text">
+                        <span class="question-number">12</span>
+                        Combien de temps dure votre atelier et comment est-il structuré ?
+                    </div>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="answer-body">
+                    <h5><i class="fas fa-lightbulb me-2"></i>Réponse attendue :</h5>
+                    <p>
+                        Je structure cet atelier sur <strong>3 à 4 heures</strong> (avec pause), en 5 phases progressives :
+                    </p>
+                    <p><strong>Phase 1 - Accueil et introduction (30 min) :</strong></p>
+                    <ul>
+                        <li>Présentation des participants (tour de table rapide)</li>
+                        <li>Présentation d'Arduino : qu'est-ce que c'est, à quoi ça sert</li>
+                        <li>Démonstration du projet final fonctionnel (créer l'envie !)</li>
+                        <li>Explication du déroulement et des objectifs</li>
+                    </ul>
+                    <p><strong>Phase 2 - Découverte virtuelle avec Tinkercad (45 min) :</strong></p>
+                    <ul>
+                        <li>Simulation en ligne du projet (zéro risque matériel)</li>
+                        <li>Prise en main de l'interface</li>
+                        <li>Compréhension du câblage virtuel</li>
+                        <li>Première approche du code dans un environnement sécurisé</li>
+                    </ul>
+                    <p><strong>🍕 PAUSE (15 min)</strong></p>
+                    <p><strong>Phase 3 - Montage réel (60 min) :</strong></p>
+                    <ul>
+                        <li>Distribution du matériel</li>
+                        <li>Câblage pas à pas sur breadboard</li>
+                        <li>Identification des composants (LEDs, résistances, bouton)</li>
+                        <li>Vérification collective avant mise sous tension</li>
+                    </ul>
+                    <p><strong>Phase 4 - Programmation (45 min) :</strong></p>
+                    <ul>
+                        <li>Installation de l'IDE Arduino (si pas déjà fait)</li>
+                        <li>Explication ligne par ligne du code</li>
+                        <li>Upload et premiers tests</li>
+                        <li>Debugging collectif si besoin</li>
+                    </ul>
+                    <p><strong>Phase 5 - Personnalisation et clôture (30 min) :</strong></p>
+                    <ul>
+                        <li>Propositions de modifications (durées, ajout de sons, etc.)</li>
+                        <li>Rétrospective : qu'avez-vous appris ?</li>
+                        <li>Ressources pour aller plus loin</li>
+                        <li>Photo de groupe avec les montages !</li>
+                    </ul>
+                    <div class="tip-box">
+                        <strong><i class="fas fa-clock me-2"></i>Gestion du temps :</strong>
+                        <p>
+                            Je garde toujours 15-20 minutes de marge pour gérer les imprévus (problèmes techniques, 
+                            questions supplémentaires). Mieux vaut finir un peu en avance que stresser pour boucler dans les temps !
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 13 -->
+            <div class="question-card">
+                <div class="question-header" onclick="toggleAnswer(this)">
+                    <div class="question-text">
+                        <span class="question-number">13</span>
+                        Quels sont les objectifs pédagogiques de votre atelier ?
+                    </div>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="answer-body">
+                    <h5><i class="fas fa-lightbulb me-2"></i>Réponse attendue :</h5>
+                    <p>
+                        Mes objectifs pédagogiques sont structurés selon la <strong>taxonomie de Bloom</strong> (du simple au complexe) :
+                    </p>
+                    <div class="key-points">
+                        <strong><i class="fas fa-microchip me-2"></i>Compétences techniques (savoir-faire) :</strong>
+                        <ul>
+                            <li><strong>Comprendre</strong> les bases de l'électronique (LED, résistances, circuits)</li>
+                            <li><strong>Apprendre</strong> la structure d'un programme Arduino (setup, loop)</li>
+                            <li><strong>Maîtriser</strong> les fonctions de base (digitalWrite, delay, digitalRead)</li>
+                            <li><strong>Réaliser</strong> un câblage sur breadboard de manière autonome</li>
+                            <li><strong>Debugger</strong> des erreurs simples (câblage, code)</li>
+                        </ul>
+                    </div>
+                    <div class="key-points">
+                        <strong><i class="fas fa-brain me-2"></i>Compétences transversales (savoir-être) :</strong>
+                        <ul>
+                            <li><strong>Développer</strong> la logique et la pensée algorithmique</li>
+                            <li><strong>Apprendre</strong> à résoudre des problèmes de manière méthodique</li>
+                            <li><strong>Renforcer</strong> la confiance en soi ("j'ai créé quelque chose qui fonctionne !")</li>
+                            <li><strong>Stimuler</strong> la créativité et l'innovation</li>
+                            <li><strong>Collaborer</strong> et s'entraider entre participants</li>
+                        </ul>
+                    </div>
+                    <div class="key-points">
+                        <strong><i class="fas fa-compass me-2"></i>Objectif d'orientation :</strong>
+                        <ul>
+                            <li><strong>Découvrir</strong> les métiers du numérique et de la tech</li>
+                            <li><strong>Démystifier</strong> la programmation ("ce n'est pas que pour les génies")</li>
+                            <li><strong>Éveiller</strong> des vocations potentielles</li>
+                        </ul>
+                    </div>
+                    <p>
+                        <strong>Objectif global :</strong> À la fin de l'atelier, chaque participant doit repartir avec un 
+                        projet fonctionnel ET avec l'envie de continuer à explorer le monde de la création numérique.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Questions 14-20 continuent avec la même structure... -->
+            <!-- Je vais créer les questions restantes de cette section -->
+            
+            <!-- Question 14 -->
+            <div class="question-card">
+                <div class="question-header" onclick="toggleAnswer(this)">
+                    <div class="question-text">
+                        <span class="question-number">14</span>
+                        Comment accueillez-vous les participants au début de l'atelier ?
+                    </div>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="answer-body">
+                    <h5><i class="fas fa-lightbulb me-2"></i>Réponse attendue :</h5>
+                    <p>
+                        L'accueil est <strong>crucial</strong> - c'est lui qui donne le ton de tout l'atelier. Voici ma routine :
+                    </p>
+                    <p><strong>Avant l'arrivée :</strong></p>
+                    <ul>
+                        <li>Salle déjà préparée (postes installés, matériel visible)</li>
+                        <li>Musique d'ambiance légère en fond</li>
+                        <li>Affichage au mur : quelques affiches inspirantes sur le numérique</li>
+                    </ul>
+                    <p><strong>À l'arrivée :</strong></p>
+                    <ul>
+                        <li><strong>Accueil personnalisé :</strong> Je salue chaque participant individuellement</li>
+                        <li><strong>Badge nominatif :</strong> Ils écrivent leur prénom sur un badge (brise-glace)</li>
+                        <li><strong>Placement libre :</strong> Mais je suggère de se mettre par 2 pour favoriser l'entraide</li>
+                        <li><strong>Démonstration immédiate :</strong> Je fais une démo rapide du projet final pour créer l'effet "waouh"</li>
+                    </ul>
+                    <p><strong>Ice breaker (5 min) :</strong></p>
+                    <ul>
+                        <li>"Levez la main si vous avez déjà programmé" → Rassurant pour les débutants</li>
+                        <li>"Qu'est-ce que vous espérez créer aujourd'hui ?" → Créer de l'engagement</li>
+                        <li>"Une règle simple : il n'y a pas de questions bêtes !"</li>
+                    </ul>
+                    <div class="tip-box">
+                        <strong><i class="fas fa-smile me-2"></i>Posture :</strong>
+                        <p>
+                            Je suis <strong>enthousiaste mais pas intimidant</strong>. Mon objectif : qu'ils se sentent en 
+                            confiance dès les premières minutes. Un participant stressé n'apprend pas bien.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 15 -->
+            <div class="question-card">
+                <div class="question-header" onclick="toggleAnswer(this)">
+                    <div class="question-text">
+                        <span class="question-number">15</span>
+                        Comment adaptez-vous votre discours selon le niveau des participants ?
+                    </div>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="answer-body">
+                    <h5><i class="fas fa-lightbulb me-2"></i>Réponse attendue :</h5>
+                    <p>
+                        L'adaptation est au cœur de la médiation numérique. Voici mes stratégies :
+                    </p>
+                    <p><strong>Avant l'atelier - Évaluation informelle :</strong></p>
+                    <ul>
+                        <li>Questionnaire rapide lors de l'inscription (niveau tech, attentes)</li>
+                        <li>Premières questions en début d'atelier pour "sentir" le groupe</li>
+                    </ul>
+                    <p><strong>Pendant l'atelier - Différenciation pédagogique :</strong></p>
+                    <ul>
+                        <li><strong>Pour les débutants absolus :</strong>
+                            <ul>
+                                <li>Vocabulaire simple, analogies du quotidien</li>
+                                <li>"Une LED, c'est comme une petite ampoule..."</li>
+                                <li>Accompagnement pas-à-pas, validation fréquente</li>
+                            </ul>
+                        </li>
+                        <li><strong>Pour les intermédiaires :</strong>
+                            <ul>
+                                <li>Vocabulaire technique mais expliqué</li>
+                                <li>Encouragement à l'autonomie progressive</li>
+                                <li>Questions ouvertes : "Pourquoi penses-tu qu'on utilise cette résistance ?"</li>
+                            </ul>
+                        </li>
+                        <li><strong>Pour les avancés :</strong>
+                            <ul>
+                                <li>Challenges supplémentaires (optimisation du code, fonctionnalités bonus)</li>
+                                <li>Rôle de "tuteur" auprès des autres (valorisant pour eux)</li>
+                                <li>Discussions techniques plus poussées</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="key-points">
+                        <strong><i class="fas fa-balance-scale me-2"></i>La règle d'or :</strong>
+                        <p>
+                            Toujours expliquer du <strong>simple vers le complexe</strong>, mais avoir des extensions prêtes 
+                            pour ceux qui vont vite. Personne ne doit s'ennuyer, personne ne doit être largué.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 16 -->
+            <div class="question-card">
+                <div class="question-header" onclick="toggleAnswer(this)">
+                    <div class="question-text">
+                        <span class="question-number">16</span>
+                        Quelle méthode pédagogique utilisez-vous (démonstrative, active, etc.) ?
+                    </div>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="answer-body">
+                    <h5><i class="fas fa-lightbulb me-2"></i>Réponse attendue :</h5>
+                    <p>
+                        J'utilise une <strong>approche mixte</strong> qui combine plusieurs méthodes selon les phases :
+                    </p>
+                    <p><strong>1. Méthode démonstrative (20% du temps) :</strong></p>
+                    <ul>
+                        <li><strong>Quand :</strong> Début d'atelier, introduction de nouveaux concepts</li>
+                        <li><strong>Comment :</strong> Je montre, j'explique, je projette sur grand écran</li>
+                        <li><strong>Exemple :</strong> "Regardez comment je branche cette LED..."</li>
+                    </ul>
+                    <p><strong>2. Méthode active / Learning by doing (60% du temps) :</strong></p>
+                    <ul>
+                        <li><strong>Principe :</strong> Les participants font eux-mêmes, j'accompagne</li>
+                        <li><strong>Avantage :</strong> Apprentissage par l'expérience, mémorisation forte</li>
+                        <li><strong>Ma posture :</strong> Je circule, j'observe, j'interviens uniquement si besoin</li>
+                    </ul>
+                    <p><strong>3. Méthode collaborative (15% du temps) :</strong></p>
+                    <ul>
+                        <li><strong>Travail en binôme :</strong> Favorise l'entraide, l'explication entre pairs</li>
+                        <li><strong>Résolution collective de problèmes :</strong> "Quelqu'un a une idée pour résoudre ça ?"</li>
+                        <li><strong>Partage d'écrans :</strong> Un participant montre sa solution aux autres</li>
+                    </ul>
+                    <p><strong>4. Méthode découverte / tâtonnement expérimental (5% du temps) :</strong></p>
+                    <ul>
+                        <li><strong>Moments d'exploration libre :</strong> "Essayez de modifier cette valeur et voyez ce qui se passe"</li>
+                        <li><strong>Encourage la curiosité :</strong> L'erreur est formatrice !</li>
+                    </ul>
+                    <div class="key-points">
+                        <strong><i class="fas fa-graduation-cap me-2"></i>Philosophie pédagogique :</strong>
+                        <p>
+                            Ma devise : <strong>"Je ne fais jamais à la place du participant"</strong>. Mon rôle est de 
+                            guider, pas de faire. Même si c'est plus long, c'est beaucoup plus formateur qu'ils réussissent 
+                            par eux-mêmes.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 17 -->
+            <div class="question-card">
+                <div class="question-header" onclick="toggleAnswer(this)">
+                    <div class="question-text">
+                        <span class="question-number">17</span>
+                        Comment encouragez-vous la participation et l'entraide ?
+                    </div>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="answer-body">
+                    <h5><i class="fas fa-lightbulb me-2"></i>Réponse attendue :</h5>
+                    <p>
+                        Créer une <strong>dynamique de groupe positive</strong> est essentiel. Voici mes techniques :
+                    </p>
+                    <p><strong>Pour encourager la participation :</strong></p>
+                    <ul>
+                        <li><strong>Questions ouvertes :</strong> "Qui a une idée ?" plutôt que "La réponse est..."</li>
+                        <li><strong>Valorisation systématique :</strong> "Excellente question !", "Bonne observation !"</li>
+                        <li><strong>Pas de jugement :</strong> Toutes les réponses sont accueillies positivement</li>
+                        <li><strong>Tour de parole équitable :</strong> Je donne la parole à ceux qui sont timides</li>
+                    </ul>
+                    <p><strong>Pour favoriser l'entraide :</strong></p>
+                    <ul>
+                        <li><strong>Binômes hétérogènes :</strong> Un qui sait plus + un débutant = apprentissage mutuel</li>
+                        <li><strong>"Demande d'abord à ton voisin" :</strong> Avant de m'appeler, essaie de t'entraider</li>
+                        <li><strong>Système de "tuteurs" spontanés :</strong> Ceux qui ont fini aident les autres</li>
+                        <li><strong>Pause collective :</strong> "OK, quelqu'un rencontre ce problème ? Qui peut aider ?"</li>
+                    </ul>
+                    <p><strong>Renforcements positifs :</strong></p>
+                    <ul>
+                        <li><strong>Célébration des réussites :</strong> Applaudissement quand quelqu'un réussit</li>
+                        <li><strong>Photo finale de groupe :</strong> Sentiment d'appartenance</li>
+                        <li><strong>Badge virtuel "Helper" :</strong> Pour ceux qui ont beaucoup aidé les autres</li>
+                    </ul>
+                    <div class="tip-box">
+                        <strong><i class="fas fa-users me-2"></i>Créer un climat de confiance :</strong>
+                        <p>
+                            Mon objectif est que chacun se sente <strong>légitime à participer</strong>, peu importe son 
+                            niveau. Pour ça, je modélise moi-même la bienveillance : je ne juge pas, j'encourage, je valorise.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 18 -->
+            <div class="question-card">
+                <div class="question-header" onclick="toggleAnswer(this)">
+                    <div class="question-text">
+                        <span class="question-number">18</span>
+                        Quel support utilisez-vous pour accompagner l'atelier (fiche, vidéo, etc.) ?
+                    </div>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="answer-body">
+                    <h5><i class="fas fa-lightbulb me-2"></i>Réponse attendue :</h5>
+                    <p>
+                        J'utilise une <strong>panoplie de supports</strong> pour répondre à tous les styles d'apprentissage :
+                    </p>
+                    <p><strong>1. Support de présentation (diaporama) :</strong></p>
+                    <ul>
+                        <li>Slides visuelles avec beaucoup d'images, peu de texte</li>
+                        <li>Schémas de câblage annotés</li>
+                        <li>Captures d'écran du code avec explications</li>
+                        <li>Format : PowerPoint ou Google Slides</li>
+                    </ul>
+                    <p><strong>2. Tutoriel papier (fiche technique) :</strong></p>
+                    <ul>
+                        <li><strong>Format A4 recto-verso</strong> : Schéma de câblage + code complet</li>
+                        <li><strong>Très visuel :</strong> Photos, diagrammes, couleurs</li>
+                        <li><strong>Étapes numérotées :</strong> Checklist à cocher au fur et à mesure</li>
+                        <li><strong>Glossaire :</strong> Définitions des termes techniques</li>
+                    </ul>
+                    <p><strong>3. Ressources en ligne :</strong></p>
+                    <ul>
+                        <li><strong>Tinkercad :</strong> Simulation virtuelle du projet</li>
+                        <li><strong>Code GitHub :</strong> Dépôt avec le code complet et commenté</li>
+                        <li><strong>Playlist YouTube :</strong> Tutoriels vidéo pour réviser chez soi</li>
+                    </ul>
+                    <p><strong>4. Support physique :</strong></p>
+                    <ul>
+                        <li><strong>Projet démo :</strong> Un montage terminé pour visualiser le résultat</li>
+                        <li><strong>Composants étiquetés :</strong> Boîtes avec photos et noms des composants</li>
+                        <li><strong>Affichage mural :</strong> Posters rappelant les concepts clés</li>
+                    </ul>
+                    <div class="key-points">
+                        <strong><i class="fas fa-universal-access me-2"></i>Principe d'accessibilité :</strong>
+                        <p>
+                            Je fournis les informations sous <strong>plusieurs formats</strong> car chacun apprend différemment : 
+                            certains ont besoin de voir, d'autres de lire, d'autres de manipuler. La diversité des supports 
+                            garantit que personne n'est exclu.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 19 -->
+            <div class="question-card">
+                <div class="question-header" onclick="toggleAnswer(this)">
+                    <div class="question-text">
+                        <span class="question-number">19</span>
+                        Comment évaluez-vous la compréhension des participants ?
+                    </div>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="answer-body">
+                    <h5><i class="fas fa-lightbulb me-2"></i>Réponse attendue :</h5>
+                    <p>
+                        L'évaluation est <strong>continue et bienveillante</strong>, jamais stressante :
+                    </p>
+                    <p><strong>1. Évaluation formative (pendant l'atelier) :</strong></p>
+                    <ul>
+                        <li><strong>Observation active :</strong> Je circule et observe : qui avance, qui bloque ?</li>
+                        <li><strong>Questions de vérification :</strong> "Peux-tu m'expliquer ce que fait cette ligne de code ?"</li>
+                        <li><strong>Tests fonctionnels :</strong> Le montage fonctionne = preuve de compréhension</li>
+                        <li><strong>Feedback immédiat :</strong> Correction et explication sur le moment</li>
+                    </ul>
+                    <p><strong>2. Auto-évaluation :</strong></p>
+                    <ul>
+                        <li><strong>Checklist de progression :</strong> Les participants cochent ce qu'ils ont réussi</li>
+                        <li><strong>"Pouce levé/baissé" :</strong> Technique rapide pour évaluer la compréhension collective</li>
+                        <li><strong>Questions réflexives :</strong> "Qu'est-ce qui a été difficile pour vous ?"</li>
+                    </ul>
+                    <p><strong>3. Évaluation par les pairs :</strong></p>
+                    <ul>
+                        <li><strong>Binômes :</strong> Chacun explique à l'autre = meilleure preuve de compréhension</li>
+                        <li><strong>Démo croisée :</strong> Un participant montre son montage à un autre groupe</li>
+                    </ul>
+                    <p><strong>4. Évaluation finale (bilan) :</strong></p>
+                    <ul>
+                        <li><strong>Questionnaire de sortie :</strong> Google Form rapide (5 min)
+                            <ul>
+                                <li>Qu'avez-vous appris ?</li>
+                                <li>Sur une échelle de 1 à 5, comment évaluez-vous votre compréhension ?</li>
+                                <li>Qu'aimeriez-vous approfondir ?</li>
+                            </ul>
+                        </li>
+                        <li><strong>Tour de table final :</strong> "En un mot, comment s'est passé cet atelier pour vous ?"</li>
+                    </ul>
+                    <div class="warning-box">
+                        <strong><i class="fas fa-exclamation-circle me-2"></i>Attention :</strong>
+                        <p>
+                            Je ne fais JAMAIS d'évaluation notée ou stressante. L'objectif est d'<strong>encourager</strong>, 
+                            pas de sanctionner. L'échec fait partie de l'apprentissage, et c'est OK de ne pas tout comprendre 
+                            du premier coup !
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 20 -->
+            <div class="question-card">
+                <div class="question-header" onclick="toggleAnswer(this)">
+                    <div class="question-text">
+                        <span class="question-number">20</span>
+                        Que proposez-vous aux participants qui finissent en avance ?
+                    </div>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="answer-body">
+                    <h5><i class="fas fa-lightbulb me-2"></i>Réponse attendue :</h5>
+                    <p>
+                        J'ai toujours des <strong>extensions et défis supplémentaires</strong> prêts pour éviter l'ennui :
+                    </p>
+                    <p><strong>1. Défis techniques (niveau +) :</strong></p>
+                    <ul>
+                        <li><strong>Modifier les temporisations :</strong> "Peux-tu faire clignoter le feu jaune ?"</li>
+                        <li><strong>Ajouter un buzzer :</strong> Signal sonore quand le piéton peut traverser</li>
+                        <li><strong>Mode automatique VS manuel :</strong> Switcher entre deux modes avec un interrupteur</li>
+                        <li><strong>Affichage LCD :</strong> Compte à rebours sur un écran</li>
+                    </ul>
+                    <p><strong>2. Rôle de tuteur :</strong></p>
+                    <ul>
+                        <li><strong>Aide aux autres :</strong> "Tu peux aller aider Martin qui a un souci de câblage ?"</li>
+                        <li><strong>Valorisant :</strong> Renforce la confiance en soi et les compétences sociales</li>
+                        <li><strong>Pédagogiquement riche :</strong> Expliquer = meilleure façon d'ancrer ses connaissances</li>
+                    </ul>
+                    <p><strong>3. Projets bonus (à explorer) :</strong></p>
+                    <ul>
+                        <li><strong>Fiche "Pour aller plus loin" :</strong> Idées de projets similaires
+                            <ul>
+                                <li>Passage à niveau de train</li>
+                                <li>Système de parking intelligent</li>
+                                <li>Contrôle de l'éclairage d'une maison</li>
+                            </ul>
+                        </li>
+                        <li><strong>Exploration Tinkercad :</strong> Tester d'autres circuits en simulation</li>
+                    </ul>
+                    <p><strong>4. Documentation et recherche :</strong></p>
+                    <ul>
+                        <li><strong>Créer leur propre tutoriel :</strong> Documenter leur projet avec photos et explications</li>
+                        <li><strong>Recherche autonome :</strong> "Va chercher sur le forum Arduino comment ajouter un capteur de distance"</li>
+                    </ul>
+                    <div class="tip-box">
+                        <strong><i class="fas fa-trophy me-2"></i>Principe clé :</strong>
+                        <p>
+                            Personne ne doit s'ennuyer ! Les plus rapides doivent avoir l'impression qu'il y a <strong>toujours 
+                            quelque chose de nouveau à découvrir</strong>. C'est ce qui maintient la motivation et transforme 
+                            un atelier ponctuel en passion durable.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+        </section>
+        
+        <!-- Section 3: Animation et gestion -->
+        <section id="animation">
+            <div class="section-header">
+                <h2>
+                    <span class="icon"><i class="fas fa-users"></i></span>
+                    Animation et gestion de groupe
+                </h2>
+            </div>
+            
+            <!-- Questions 21-31 -->
+            
+            <!-- Question 21 -->
+            <div class="question-card">
+                <div class="question-header" onclick="toggleAnswer(this)">
+                    <div class="question-text">
+                        <span class="question-number">21</span>
+                        Comment gérez-vous un participant qui ne comprend pas malgré vos explications ?
+                    </div>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="answer-body">
+                    <h5><i class="fas fa-lightbulb me-2"></i>Réponse attendue :</h5>
+                    <p>
+                        Face à un participant en difficulté, j'applique une <strong>stratégie progressive</strong> :
+                    </p>
+                    <p><strong>1. Changer d'approche pédagogique :</strong></p>
+                    <ul>
+                        <li><strong>Simplifier le vocabulaire :</strong> Remplacer les termes techniques par des analogies</li>
+                        <li><strong>Décomposer davantage :</strong> Diviser l'étape en micro-étapes encore plus petites</li>
+                        <li><strong>Utiliser un support différent :</strong> Si l'oral ne marche pas, montrer visuellement</li>
+                    </ul>
+                    <p><strong>2. Approches alternatives :</strong></p>
+                    <ul>
+                        <li><strong>Méthode du "montre-moi" :</strong> "Fais-le devant moi pour que je voie où ça bloque"</li>
+                        <li><strong>Analogies du quotidien :</strong> Ramener à des expériences connues</li>
+                        <li><strong>Apprentissage par imitation :</strong> "Regarde comment Marie l'a fait"</li>
+                    </ul>
+                    <p><strong>3. Support personnalisé :</strong></p>
+                    <ul>
+                        <li><strong>Temps dédié :</strong> Je prends le temps nécessaire, sans précipiter</li>
+                        <li><strong>Encouragements :</strong> "C'est normal, tu vas y arriver"</li>
+                        <li><strong>Petit pas par petit pas :</strong> Célébrer chaque micro-réussite</li>
+                    </ul>
+                    <p><strong>4. Mobiliser le groupe :</strong></p>
+                    <ul>
+                        <li><strong>Tutorat par les pairs :</strong> Un autre participant explique (souvent plus efficace !)</li>
+                        <li><strong>Travail en binôme renforcé :</strong> Associer avec quelqu'un de patient</li>
+                    </ul>
+                    <div class="key-points">
+                        <strong><i class="fas fa-heart me-2"></i>Règle d'or :</strong>
+                        <p>
+                            <strong>Jamais d'impatience, jamais de jugement.</strong> Si quelqu'un ne comprend pas, c'est peut-être 
+                            que JE n'explique pas bien. Je dois m'adapter, pas l'inverse. L'échec n'est pas du côté du participant, 
+                            mais de ma pédagogie si elle ne fonctionne pas.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 22 -->
+            <div class="question-card">
+                <div class="question-header" onclick="toggleAnswer(this)">
+                    <div class="question-text">
+                        <span class="question-number">22</span>
+                        Quelle est votre posture d'animateur (autoritaire, facilitateur, etc.) ?
+                    </div>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="answer-body">
+                    <h5><i class="fas fa-lightbulb me-2"></i>Réponse attendue :</h5>
+                    <p>
+                        Ma posture est celle du <strong>"facilitateur bienveillant"</strong> avec un cadre clair :
+                    </p>
+                    <p><strong>Caractéristiques de ma posture :</strong></p>
+                    <ul>
+                        <li><strong>Guide, pas professeur :</strong> Je ne suis pas là pour "faire un cours magistral" mais 
+                        pour accompagner leur découverte</li>
+                        <li><strong>Autorité naturelle :</strong> Je pose un cadre clair dès le début (horaires, règles, 
+                        objectifs), mais sans rigidité excessive</li>
+                        <li><strong>Accessibilité :</strong> Ils peuvent m'appeler par mon prénom, l'ambiance est décontractée 
+                        mais productive</li>
+                        <li><strong>Proximité physique :</strong> Je circule constamment, je suis proche d'eux plutôt que 
+                        derrière un bureau</li>
+                    </ul>
+                    <p><strong>Équilibre que je cherche :</strong></p>
+                    <ul>
+                        <li><strong>Ni trop autoritaire :</strong> Ça inhibe la créativité et la prise d'initiative</li>
+                        <li><strong>Ni trop laxiste :</strong> Sans cadre, le groupe part dans tous les sens</li>
+                        <li><strong>Juste milieu :</strong> Bienveillant mais ferme sur les règles essentielles (sécurité, respect)</li>
+                    </ul>
+                    <p><strong>Mes principes d'animation :</strong></p>
+                    <ul>
+                        <li><strong>Écoute active :</strong> Je prends en compte les remarques et m'adapte en temps réel</li>
+                        <li><strong>Transparence :</strong> J'explique mes choix pédagogiques ("On fait ça parce que...")</li>
+                        <li><strong>Modélisation :</strong> J'incarne les valeurs que je prône (curiosité, persévérance, entraide)</li>
+                    </ul>
+                    <div class="tip-box">
+                        <strong><i class="fas fa-balance-scale me-2"></i>Analogie :</strong>
+                        <p>
+                            Je me vois comme un <strong>coach sportif</strong> : je montre les exercices, j'encourage, je corrige 
+                            la posture, mais c'est EUX qui font l'effort. Mon rôle est de créer les conditions optimales pour 
+                            qu'ils réussissent.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 23 -->
+            <div class="question-card">
+                <div class="question-header" onclick="toggleAnswer(this)">
+                    <div class="question-text">
+                        <span class="question-number">23</span>
+                        Comment préparez-vous votre salle et votre matériel avant l'atelier ?
+                    </div>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="answer-body">
+                    <h5><i class="fas fa-lightbulb me-2"></i>Réponse attendue :</h5>
+                    <p>
+                        La préparation est <strong>cruciale</strong> - un atelier bien préparé se voit immédiatement :
+                    </p>
+                    <p><strong>La veille de l'atelier :</strong></p>
+                    <ul>
+                        <li><strong>Checklist matériel :</strong> Je vérifie que j'ai TOUT (composants, câbles, Arduino, PC)</li>
+                        <li><strong>Test du montage :</strong> Je refais le projet une dernière fois pour être sûr</li>
+                        <li><strong>Préparation des kits :</strong> J'assemble un kit par participant dans des boîtes étiquetées</li>
+                        <li><strong>Impression des supports :</strong> Tutoriels papier, schémas, badges</li>
+                    </ul>
+                    <p><strong>1 heure avant l'atelier :</strong></p>
+                    <ul>
+                        <li><strong>Installation de la salle :</strong>
+                            <ul>
+                                <li>Disposition en U ou en îlots (favorise l'échange)</li>
+                                <li>1 PC par poste (ou 1 pour 2 si nécessaire)</li>
+                                <li>Vidéoprojecteur testé et réglé</li>
+                                <li>Matériel disposé à chaque place</li>
+                            </ul>
+                        </li>
+                        <li><strong>Vérifications techniques :</strong>
+                            <ul>
+                                <li>Tous les PC allumés avec l'IDE Arduino installé</li>
+                                <li>Wi-Fi fonctionnel pour Tinkercad</li>
+                                <li>Câbles USB testés (certains ne transmettent que le courant !)</li>
+                                <li>Rallonges électriques suffisantes</li>
+                            </ul>
+                        </li>
+                        <li><strong>Ambiance :</strong>
+                            <ul>
+                                <li>Température agréable, aération</li>
+                                <li>Musique douce en fond</li>
+                                <li>Affichage d'accueil sur l'écran</li>
+                                <li>Posters inspirants au mur</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <p><strong>Matériel de secours (toujours prévoir !) :</strong></p>
+                    <ul>
+                        <li>LEDs de rechange (elles grillent facilement)</li>
+                        <li>Résistances supplémentaires</li>
+                        <li>2-3 Arduino de backup</li>
+                        <li>Câbles USB supplémentaires</li>
+                        <li>Breadboard de secours</li>
+                    </ul>
+                    <div class="warning-box">
+                        <strong><i class="fas fa-clock me-2"></i>Règle du +30% :</strong>
+                        <p>
+                            Je prévois toujours <strong>30% de matériel en plus</strong> que nécessaire. Entre les composants 
+                            défectueux, ceux qui tombent par terre, et les participants maladroits, on n'est jamais trop prudent !
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 24 -->
+            <div class="question-card">
+                <div class="question-header" onclick="toggleAnswer(this)">
+                    <div class="question-text">
+                        <span class="question-number">24</span>
+                        Que faites-vous si le matériel tombe en panne pendant l'atelier ?
+                    </div>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="answer-body">
+                    <h5><i class="fas fa-lightbulb me-2"></i>Réponse attendue :</h5>
+                    <p>
+                        Les pannes font partie du jeu ! Voici ma <strong>stratégie de gestion de crise</strong> :
+                    </p>
+                    <p><strong>1. Rester calme (attitude positive) :</strong></p>
+                    <ul>
+                        <li><strong>Ne jamais paniquer :</strong> Mon stress se transmet aux participants</li>
+                        <li><strong>Transformer en opportunité :</strong> "Super ! Voilà une vraie situation de debugging !"</li>
+                        <li><strong>Montrer que c'est normal :</strong> "Même les pros ont des pannes"</li>
+                    </ul>
+                    <p><strong>2. Diagnostic rapide :</strong></p>
+                    <ul>
+                        <li><strong>Type de panne :</strong> Matériel (composant grillé) ou logiciel (bug de code) ?</li>
+                        <li><strong>Isoler le problème :</strong> Tester composant par composant</li>
+                        <li><strong>Durée estimée :</strong> Réparable en 2 minutes ou problème plus long ?</li>
+                    </ul>
+                    <p><strong>3. Solutions immédiates :</strong></p>
+                    <ul>
+                        <li><strong>Matériel de secours :</strong> J'ai toujours des composants de rechange</li>
+                        <li><strong>Échange de matériel :</strong> Prendre le matériel d'un autre poste temporairement</li>
+                        <li><strong>Travail en binôme :</strong> Mettre le participant avec quelqu'un d'autre pendant la réparation</li>
+                    </ul>
+                    <p><strong>4. Plan B si impossible à réparer rapidement :</strong></p>
+                    <ul>
+                        <li><strong>Bascule sur Tinkercad :</strong> Simulation virtuelle en attendant</li>
+                        <li><strong>Changement de rôle :</strong> Le participant devient "observateur-assistant" d'un autre</li>
+                        <li><strong>Activité alternative :</strong> Documentation du projet, recherches, aide aux autres</li>
+                    </ul>
+                    <p><strong>5. Apprentissage du groupe :</strong></p>
+                    <ul>
+                        <li><strong>Expliquer ce qui s'est passé :</strong> Transformer la panne en leçon</li>
+                        <li><strong>Montrer le dépannage :</strong> "Regardez comment je cherche le problème"</li>
+                        <li><strong>Prévention :</strong> "Voilà pourquoi il faut toujours vérifier le câblage avant de brancher"</li>
+                    </ul>
+                    <div class="key-points">
+                        <strong><i class="fas fa-shield-alt me-2"></i>Préparation = meilleure défense :</strong>
+                        <p>
+                            90% des pannes sont évitées par une bonne préparation en amont. Les 10% restants ? Ce sont des 
+                            occasions d'apprentissage ! Un bon médiateur numérique sait improviser et s'adapter.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 25 -->
+            <div class="question-card">
+                <div class="question-header" onclick="toggleAnswer(this)">
+                    <div class="question-text">
+                        <span class="question-number">25</span>
+                        Comment concluez-vous votre atelier ?
+                    </div>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="answer-body">
+                    <h5><i class="fas fa-lightbulb me-2"></i>Réponse attendue :</h5>
+                    <p>
+                        La conclusion est aussi importante que l'introduction ! C'est elle qui laisse une <strong>impression 
+                        durable</strong> :
+                    </p>
+                    <p><strong>1. Bilan collectif (15 min) :</strong></p>
+                    <ul>
+                        <li><strong>Tour de table :</strong> "En un mot, comment avez-vous vécu cet atelier ?"</li>
+                        <li><strong>Célébration des réussites :</strong> Applaudissements, photo de groupe avec les montages</li>
+                        <li><strong>Valorisation du chemin parcouru :</strong> "Il y a 3 heures, vous ne saviez pas ce qu'était 
+                        Arduino. Regardez ce que vous avez créé !"</li>
+                    </ul>
+                    <p><strong>2. Synthèse des apprentissages :</strong></p>
+                    <ul>
+                        <li><strong>Récapitulatif rapide :</strong> "Aujourd'hui vous avez appris à..."</li>
+                        <li><strong>Lien avec les objectifs :</strong> Vérifier que les objectifs annoncés ont été atteints</li>
+                        <li><strong>Compétences transférables :</strong> "Ces compétences, vous pouvez les réutiliser pour..."</li>
+                    </ul>
+                    <p><strong>3. Ouverture vers la suite :</strong></p>
+                    <ul>
+                        <li><strong>Ressources à emporter :</strong>
+                            <ul>
+                                <li>Fiche récapitulative avec le code</li>
+                                <li>Liste de tutoriels en ligne</li>
+                                <li>Liens vers forums et communautés</li>
+                                <li>QR code vers une page de ressources</li>
+                            </ul>
+                        </li>
+                        <li><strong>Prochaines étapes :</strong> Proposer d'autres ateliers, projets à faire chez soi</li>
+                        <li><strong>Possibilité d'emporter le matériel :</strong> Si kit à prêter ou à acheter</li>
+                    </ul>
+                    <p><strong>4. Feedback des participants :</strong></p>
+                    <ul>
+                        <li><strong>Questionnaire de satisfaction :</strong> Google Form rapide (5 min)
+                            <ul>
+                                <li>Note globale de l'atelier (1-5)</li>
+                                <li>Ce qui a plu / ce qui pourrait être amélioré</li>
+                                <li>Suggestions de futurs ateliers</li>
+                            </ul>
+                        </li>
+                        <li><strong>Retours oraux :</strong> Écouter les remarques spontanées</li>
+                    </ul>
+                    <p><strong>5. Message final motivant :</strong></p>
+                    <ul>
+                        <li><strong>Encouragement à continuer :</strong> "N'arrêtez pas ici ! La technologie est à votre portée"</li>
+                        <li><strong>Désacralisation :</strong> "Vous voyez, créer avec la tech, ce n'est pas si compliqué !"</li>
+                        <li><strong>Ouverture :</strong> "Si vous avez des questions plus tard, voici mon email"</li>
+                    </ul>
+                    <div class="tip-box">
+                        <strong><i class="fas fa-star me-2"></i>Finir en beauté :</strong>
+                        <p>
+                            La dernière impression est souvent celle qui reste. Je termine TOUJOURS sur une note positive et 
+                            motivante. Mon objectif : qu'ils repartent avec le sourire et l'envie de continuer !
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 26 -->
+            <div class="question-card">
+                <div class="question-header" onclick="toggleAnswer(this)">
+                    <div class="question-text">
+                        <span class="question-number">26</span>
+                        Quel retour demandez-vous aux participants à la fin ?
+                    </div>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="answer-body">
+                    <h5><i class="fas fa-lightbulb me-2"></i>Réponse attendue :</h5>
+                    <p>
+                        Je collecte plusieurs types de retours pour <strong>améliorer continuellement mes ateliers</strong> :
+                    </p>
+                    <p><strong>1. Questionnaire de satisfaction (Google Form - 5 min) :</strong></p>
+                    <ul>
+                        <li><strong>Note globale :</strong> "Sur 5, comment notez-vous cet atelier ?" (échelle étoiles)</li>
+                        <li><strong>Clarté des explications :</strong> "Les explications étaient-elles compréhensibles ?"</li>
+                        <li><strong>Rythme :</strong> "Le rythme était-il adapté ?" (trop rapide / adapté / trop lent)</li>
+                        <li><strong>Matériel :</strong> "Le matériel était-il en bon état et suffisant ?"</li>
+                        <li><strong>Animateur :</strong> "L'animateur était-il disponible et pédagogue ?"</li>
+                    </ul>
+                    <p><strong>2. Questions ouvertes :</strong></p>
+                    <ul>
+                        <li><strong>Points positifs :</strong> "Qu'est-ce qui vous a le plus plu ?"</li>
+                        <li><strong>Points à améliorer :</strong> "Qu'est-ce qui pourrait être amélioré ?"</li>
+                        <li><strong>Difficultés rencontrées :</strong> "Qu'est-ce qui a été le plus difficile pour vous ?"</li>
+                        <li><strong>Attentes comblées :</strong> "L'atelier a-t-il répondu à vos attentes ?"</li>
+                    </ul>
+                    <p><strong>3. Projection future :</strong></p>
+                    <ul>
+                        <li><strong>Suite :</strong> "Seriez-vous intéressé(e) par d'autres ateliers ?"</li>
+                        <li><strong>Thématiques souhaitées :</strong> "Quels autres projets aimeriez-vous faire ?"</li>
+                        <li><strong>Recommandation :</strong> "Recommanderiez-vous cet atelier à quelqu'un ?"</li>
+                    </ul>
+                    <p><strong>4. Retour oral informel :</strong></p>
+                    <ul>
+                        <li><strong>Discussion libre :</strong> En rangeant le matériel, discussions spontanées</li>
+                        <li><strong>Observation :</strong> Le non-verbal en dit long (sourires, énergie, enthousiasme)</li>
+                    </ul>
+                    <p><strong>5. Auto-évaluation (pour moi) :</strong></p>
+                    <ul>
+                        <li><strong>Journal de bord :</strong> Je note après chaque atelier :
+                            <ul>
+                                <li>Ce qui a bien fonctionné</li>
+                                <li>Ce qui a coincé</li>
+                                <li>Idées d'amélioration</li>
+                                <li>Incidents techniques à anticiper</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="key-points">
+                        <strong><i class="fas fa-chart-line me-2"></i>Utilisation des retours :</strong>
+                        <p>
+                            Ces feedbacks ne sont pas juste pour faire joli ! Je les analyse systématiquement et j'ajuste mes 
+                            prochains ateliers en conséquence. <strong>L'amélioration continue</strong> est au cœur de mon 
+                            approche de médiateur numérique.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 27 -->
+            <div class="question-card">
+                <div class="question-header" onclick="toggleAnswer(this)">
+                    <div class="question-text">
+                        <span class="question-number">27</span>
+                        Comment valorisez-vous les réussites des participants ?
+                    </div>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="answer-body">
+                    <h5><i class="fas fa-lightbulb me-2"></i>Réponse attendue :</h5>
+                    <p>
+                        La valorisation est <strong>essentielle</strong> pour renforcer la motivation et la confiance en soi :
+                    </p>
+                    <p><strong>1. Feedback positif immédiat :</strong></p>
+                    <ul>
+                        <li><strong>Verbal :</strong> "Bravo !", "Excellent !", "Tu as réussi !"</li>
+                        <li><strong>Spécifique :</strong> "J'aime comment tu as organisé ton code" (pas juste "bien")</li>
+                        <li><strong>Sincère :</strong> Pas d'encouragements vides, je souligne les vraies réussites</li>
+                    </ul>
+                    <p><strong>2. Valorisation collective :</strong></p>
+                    <ul>
+                        <li><strong>Applaudissements :</strong> Quand quelqu'un réussit une étape difficile</li>
+                        <li><strong>Mise en avant :</strong> "Regardez comment Sarah a résolu ce problème !"</li>
+                        <li><strong>Partage d'écran :</strong> Montrer au groupe les belles réalisations</li>
+                    </ul>
+                    <p><strong>3. Traces tangibles :</strong></p>
+                    <ul>
+                        <li><strong>Photo du projet :</strong> Chacun repart avec une photo de son montage fonctionnel</li>
+                        <li><strong>Certificat de participation :</strong> Document officiel valorisant
+                            <ul>
+                                <li>Nom du participant</li>
+                                <li>Titre de l'atelier</li>
+                                <li>Compétences acquises listées</li>
+                                <li>Signature de l'animateur et logo du centre</li>
+                            </ul>
+                        </li>
+                        <li><strong>Badge numérique :</strong> Credly ou Open Badge pour valoriser les compétences</li>
+                    </ul>
+                    <p><strong>4. Mise en valeur sur les réseaux (avec accord) :</strong></p>
+                    <ul>
+                        <li><strong>Post sur les réseaux sociaux :</strong> Photos de groupe, témoignages</li>
+                        <li><strong>Galerie de projets :</strong> Sur le site du centre, "Ils l'ont fait !"</li>
+                        <li><strong>Newsletter :</strong> Mettre en avant les participants et leurs créations</li>
+                    </ul>
+                    <p><strong>5. Valorisation du processus, pas seulement du résultat :</strong></p>
+                    <ul>
+                        <li><strong>L'effort compte :</strong> "Tu as persévéré malgré les difficultés, bravo !"</li>
+                        <li><strong>Le chemin parcouru :</strong> "Regarde où tu étais il y a 2 heures et où tu es maintenant"</li>
+                        <li><strong>Compétences transversales :</strong> "Tu as fait preuve de beaucoup de patience et de logique"</li>
+                    </ul>
+                    <div class="tip-box">
+                        <strong><i class="fas fa-trophy me-2"></i>Pourquoi c'est important :</strong>
+                        <p>
+                            Beaucoup de participants arrivent avec le <strong>syndrome de l'imposteur</strong> ("je ne suis pas 
+                            fait pour la tech"). La valorisation régulière combat ce sentiment et construit une image positive 
+                            d'eux-mêmes comme personnes "capables de créer avec la technologie".
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 28 -->
+            <div class="question-card">
+                <div class="question-header" onclick="toggleAnswer(this)">
+                    <div class="question-text">
+                        <span class="question-number">28</span>
+                        Quelle place donnez-vous à l'autonomie des participants ?
+                    </div>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="answer-body">
+                    <h5><i class="fas fa-lightbulb me-2"></i>Réponse attendue :</h5>
+                    <p>
+                        L'autonomie est l'<strong>objectif ultime</strong> de tout atelier de médiation numérique :
+                    </p>
+                    <p><strong>Mon approche : autonomie progressive</strong></p>
+                    <ul>
+                        <li><strong>Début (phase 1) :</strong> Guidage fort
+                            <ul>
+                                <li>Je montre, j'explique pas à pas</li>
+                                <li>Présence rapprochée, vérifications fréquentes</li>
+                                <li>C'est normal d'être dépendant au début</li>
+                            </ul>
+                        </li>
+                        <li><strong>Milieu (phase 2) :</strong> Accompagnement progressif
+                            <ul>
+                                <li>"Essaie de faire cette étape seul, je suis là si besoin"</li>
+                                <li>Je laisse chercher 2-3 minutes avant d'intervenir</li>
+                                <li>Questions plutôt que réponses : "À ton avis, pourquoi ça ne marche pas ?"</li>
+                            </ul>
+                        </li>
+                        <li><strong>Fin (phase 3) :</strong> Autonomie encouragée
+                            <ul>
+                                <li>"Tu peux personnaliser ton projet comme tu veux"</li>
+                                <li>Je circule mais n'interviens que sur demande</li>
+                                <li>Validation de leur capacité à se débrouiller seuls</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <p><strong>Stratégies pour développer l'autonomie :</strong></p>
+                    <ul>
+                        <li><strong>Apprendre à chercher :</strong> "Avant de m'appeler, as-tu regardé dans le tutoriel ?"</li>
+                        <li><strong>Résolution de problèmes :</strong> "Quelle pourrait être la cause selon toi ?"</li>
+                        <li><strong>Essai-erreur encouragé :</strong> "Teste ! Le pire qui puisse arriver, c'est que ça ne marche pas"</li>
+                        <li><strong>Ressources à disposition :</strong> Tutoriels, aide-mémoires, exemples</li>
+                    </ul>
+                    <p><strong>Équilibre à trouver :</strong></p>
+                    <ul>
+                        <li><strong>Pas trop d'aide :</strong> Risque de créer une dépendance ("Je ne peux rien faire sans toi")</li>
+                        <li><strong>Pas trop peu d'aide :</strong> Risque de frustration et d'abandon</li>
+                        <li><strong>Zone proximale de développement :</strong> Juste assez de challenge, pas trop</li>
+                    </ul>
+                    <div class="key-points">
+                        <strong><i class="fas fa-graduation-cap me-2"></i>Objectif final :</strong>
+                        <p>
+                            À la fin de l'atelier, je veux qu'ils se disent : <strong>"Je peux continuer seul si je veux"</strong>. 
+                            Pas "J'attends le prochain atelier pour progresser". L'autonomie, c'est le vrai marqueur de réussite 
+                            d'un atelier de médiation numérique.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 29 -->
+            <div class="question-card">
+                <div class="question-header" onclick="toggleAnswer(this)">
+                    <div class="question-text">
+                        <span class="question-number">29</span>
+                        Pourquoi ne pas avoir choisi un projet plus simple pour des débutants ?
+                    </div>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="answer-body">
+                    <h5><i class="fas fa-lightbulb me-2"></i>Réponse attendue :</h5>
+                    <p>
+                        Excellente question qui me permet de clarifier mon <strong>choix pédagogique stratégique</strong> !
+                    </p>
+                    <p>
+                        Justement, ce projet <strong>EST simple</strong>, mais il ne le paraît pas - et c'est toute sa force !
+                    </p>
+                    <p><strong>Pourquoi c'est le bon niveau de difficulté :</strong></p>
+                    <ul>
+                        <li><strong>Composants de base :</strong> LEDs, bouton, résistances → Rien de compliqué techniquement</li>
+                        <li><strong>Code structuré mais accessible :</strong> Pas de notion avancée (tableaux, boucles complexes)</li>
+                        <li><strong>Progression naturelle :</strong> Du simple (allumer une LED) au complexe (logique des feux)</li>
+                        <li><strong>Étapes décomposables :</strong> On peut avancer petit bout par petit bout</li>
+                    </ul>
+                    <p><strong>Le piège du "trop simple" :</strong></p>
+                    <ul>
+                        <li><strong>Exemple : faire clignoter une LED</strong>
+                            <ul>
+                                <li>✅ Simple : Oui, très accessible</li>
+                                <li>❌ Effet "waouh" : Zéro. "C'est tout ?"</li>
+                                <li>❌ Motivation : Faible, pas de fierté particulière</li>
+                                <li>❌ Message implicite : "La tech, c'est basique et ennuyeux"</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <p><strong>L'avantage du "juste assez complexe" :</strong></p>
+                    <ul>
+                        <li><strong>Perception :</strong> "Wow, j'ai créé un vrai système intelligent !"</li>
+                        <li><strong>Fierté :</strong> Sentiment d'avoir accompli quelque chose d'impressionnant</li>
+                        <li><strong>Motivation :</strong> Envie de continuer, de faire plus</li>
+                        <li><strong>Image de soi :</strong> "Je suis capable de créer des trucs cool en tech"</li>
+                    </ul>
+                    <p><strong>Zone proximale de développement (Vygotsky) :</strong></p>
+                    <ul>
+                        <li><strong>Trop facile :</strong> Ennui, pas d'apprentissage</li>
+                        <li><strong>Trop difficile :</strong> Frustration, abandon</li>
+                        <li><strong>Juste assez challengeant :</strong> Engagement optimal, apprentissage maximal ✅</li>
+                    </ul>
+                    <div class="key-points">
+                        <strong><i class="fas fa-trophy me-2"></i>L'équation gagnante :</strong>
+                        <p>
+                            <strong>Projet techniquement simple + Résultat impressionnant visuellement = Combinaison parfaite 
+                            pour l'apprentissage</strong>
+                            <br><br>
+                            Les participants ont l'impression de réaliser quelque chose de "waouh", et c'est ce sentiment de 
+                            fierté qui crée l'accroche et l'envie de continuer. Un projet trop simple serait démotivant.
+                        </p>
+                    </div>
+                    <div class="tip-box">
+                        <strong><i class="fas fa-lightbulb me-2"></i>Retournez la question à votre avantage :</strong>
+                        <p>
+                            Cette question du jury est une opportunité de montrer votre <strong>sens de la pédagogie</strong> 
+                            et votre compréhension des mécanismes de motivation. Vous avez choisi un équilibre optimal entre 
+                            challenge et accessibilité.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 30 -->
+            <div class="question-card">
+                <div class="question-header" onclick="toggleAnswer(this)">
+                    <div class="question-text">
+                        <span class="question-number">30</span>
+                        Arduino, n'est-ce pas déjà dépassé ? Il y a plus moderne...
+                    </div>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="answer-body">
+                    <h5><i class="fas fa-lightbulb me-2"></i>Réponse attendue :</h5>
+                    <p>
+                        C'est une excellente question qui me permet de clarifier mon choix pédagogique !
+                    </p>
+                    <p>
+                        Arduino n'est pas dépassé, il est <strong>mature</strong> - nuance importante. Et cette maturité est 
+                        un atout pour l'apprentissage :
+                    </p>
+                    <p><strong>Les atouts d'Arduino pour la formation :</strong></p>
+                    <ul>
+                        <li><strong>Documentation abondante :</strong>
+                            <ul>
+                                <li>Des milliers de tutoriels en ligne (texte, vidéo)</li>
+                                <li>Forums actifs avec des millions de questions déjà résolues</li>
+                                <li>Bibliothèques testées et fiables</li>
+                            </ul>
+                        </li>
+                        <li><strong>Communauté mondiale :</strong>
+                            <ul>
+                                <li>Des millions d'utilisateurs dans le monde</li>
+                                <li>Résolution rapide des problèmes (quelqu'un a déjà eu le même souci)</li>
+                                <li>Partage de projets et d'idées</li>
+                            </ul>
+                        </li>
+                        <li><strong>Standardisation :</strong>
+                            <ul>
+                                <li>Composants disponibles partout (Aliexpress, Amazon, magasins locaux)</li>
+                                <li>Prix très accessibles (kit complet < 30€)</li>
+                                <li>Compatibilité entre versions</li>
+                            </ul>
+                        </li>
+                        <li><strong>Pérennité des compétences :</strong>
+                            <ul>
+                                <li>Les compétences acquises restent valables</li>
+                                <li>Base solide pour évoluer vers d'autres technologies</li>
+                                <li>Langage C/C++ toujours d'actualité</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <p><strong>Arduino comme porte d'entrée :</strong></p>
+                    <ul>
+                        <li><strong>Tremplin vers l'écosystème maker :</strong>
+                            <ul>
+                                <li>Une fois Arduino maîtrisé → Raspberry Pi devient accessible</li>
+                                <li>Transition facile vers ESP32 (Wi-Fi, Bluetooth)</li>
+                                <li>Passage à MicroPython, Node-RED...</li>
+                            </ul>
+                        </li>
+                        <li><strong>Fondamentaux transférables :</strong>
+                            <ul>
+                                <li>Logique de programmation</li>
+                                <li>Compréhension des circuits</li>
+                                <li>Méthode de debugging</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <p><strong>Comparaison avec les alternatives "plus modernes" :</strong></p>
+                    <ul>
+                        <li><strong>Raspberry Pi :</strong> Plus puissant MAIS :
+                            <ul>
+                                <li>Plus cher (40-60€)</li>
+                                <li>Plus complexe (système Linux complet)</li>
+                                <li>Moins adapté aux débutants absolus</li>
+                            </ul>
+                        </li>
+                        <li><strong>ESP32 :</strong> Wi-Fi intégré MAIS :
+                            <ul>
+                                <li>Documentation moins abondante en français</li>
+                                <li>Complexité ajoutée (gestion du Wi-Fi)</li>
+                                <li>Moins de ressources pédagogiques</li>
+                            </ul>
+                        </li>
+                        <li><strong>Micro:bit :</strong> Très accessible MAIS :
+                            <ul>
+                                <li>Moins de flexibilité</li>
+                                <li>Écosystème plus fermé</li>
+                                <li>Moins transférable vers le monde professionnel</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="key-points">
+                        <strong><i class="fas fa-graduation-cap me-2"></i>Philosophie pédagogique :</strong>
+                        <p>
+                            Dans un contexte de <strong>médiation numérique</strong>, l'objectif n'est pas d'être à la pointe 
+                            de la technologie, mais de créer les <strong>conditions optimales d'apprentissage</strong>. 
+                            Arduino remplit parfaitement ce rôle grâce à sa maturité, son accessibilité, et sa communauté.
+                        </p>
+                    </div>
+                    <div class="tip-box">
+                        <strong><i class="fas fa-road me-2"></i>Vision long terme :</strong>
+                        <p>
+                            De plus, une fois qu'on maîtrise Arduino, on peut <strong>facilement évoluer</strong> vers des 
+                            technologies plus modernes. C'est une fondation solide, pas un plafond de verre. L'important est 
+                            de démarrer avec ce qui maximise les chances de réussite.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 31 -->
+            <div class="question-card">
+                <div class="question-header" onclick="toggleAnswer(this)">
+                    <div class="question-text">
+                        <span class="question-number">31</span>
+                        Comment gérez-vous un participant perturbateur ?
+                    </div>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="answer-body">
+                    <h5><i class="fas fa-lightbulb me-2"></i>Réponse attendue :</h5>
+                    <p>
+                        C'est une situation que tout animateur peut rencontrer. Ma stratégie est <strong>progressive et 
+                        bienveillante</strong> :
+                    </p>
+                    <p><strong>1. PRÉVENTION (en amont) :</strong></p>
+                    <ul>
+                        <li><strong>Cadre clair dès le début :</strong>
+                            <ul>
+                                <li>Règles du jeu énoncées collectivement (respect mutuel, écoute, participation)</li>
+                                <li>Expliquées positivement ("Pour que tout le monde profite...")</li>
+                                <li>Co-construites si possible ("Qu'est-ce qu'on a besoin pour bien travailler ensemble ?")</li>
+                            </ul>
+                        </li>
+                        <li><strong>Activités engageantes :</strong>
+                            <ul>
+                                <li>Si l'atelier est captivant, il y a moins de place pour l'ennui</li>
+                                <li>Rythme soutenu, alternance démonstration/pratique</li>
+                                <li>Interactivité permanente</li>
+                            </ul>
+                        </li>
+                        <li><strong>Anticipation :</strong>
+                            <ul>
+                                <li>Identifier rapidement les personnalités (le leader, le timide, l'agité...)</li>
+                                <li>Adapter la disposition de la salle</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <p><strong>2. INTERVENTION DOUCE (premiers signes) :</strong></p>
+                    <ul>
+                        <li><strong>Proximité physique :</strong>
+                            <ul>
+                                <li>Me rapprocher discrètement sans confrontation</li>
+                                <li>Ma présence physique suffit souvent à calmer</li>
+                            </ul>
+                        </li>
+                        <li><strong>Contact visuel :</strong>
+                            <ul>
+                                <li>Regarder la personne avec bienveillance mais fermeté</li>
+                                <li>Signal non-verbal : "Je te vois, calme-toi"</li>
+                            </ul>
+                        </li>
+                        <li><strong>Responsabilisation positive :</strong>
+                            <ul>
+                                <li>"Tu peux aider ton voisin ?" → Canaliser l'énergie</li>
+                                <li>"Tu as compris vite, peux-tu montrer aux autres ?"</li>
+                            </ul>
+                        </li>
+                        <li><strong>Challenge supplémentaire :</strong>
+                            <ul>
+                                <li>Souvent, l'agitation vient de l'ennui</li>
+                                <li>"Essaie de modifier le code pour faire clignoter les LEDs"</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <p><strong>3. INTERVENTION FERME SI NÉCESSAIRE :</strong></p>
+                    <ul>
+                        <li><strong>Discussion individuelle en aparté :</strong>
+                            <ul>
+                                <li>Sortir de la salle 2 minutes avec le participant</li>
+                                <li>Ton calme mais ferme : "J'ai remarqué que... Qu'est-ce qui se passe ?"</li>
+                                <li>Écouter la raison (ennui ? problème perso ? frustration ?)</li>
+                            </ul>
+                        </li>
+                        <li><strong>Rappel des règles avec empathie :</strong>
+                            <ul>
+                                <li>"Je comprends que tu t'ennuies, mais ton comportement empêche les autres d'apprendre"</li>
+                                <li>"Qu'est-ce qu'on peut faire pour que ça aille mieux ?"</li>
+                                <li>Proposer une solution : pause, changement d'activité, challenge différent</li>
+                            </ul>
+                        </li>
+                        <li><strong>Sanction graduée si persistance :</strong>
+                            <ul>
+                                <li>Avertissement clair : "Si ça continue, je devrai..."</li>
+                                <li>Exclusion temporaire : "Va prendre l'air 5 minutes"</li>
+                                <li>Dernier recours : Appel du responsable/parent</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <p><strong>4. CE QUE JE NE FAIS JAMAIS :</strong></p>
+                    <ul>
+                        <li>❌ Entrer en conflit ouvert devant le groupe (perte de face, escalade)</li>
+                        <li>❌ Humilier ou rabaisser le participant</li>
+                        <li>❌ Hausser le ton de manière agressive</li>
+                        <li>❌ Ignorer complètement le comportement (ça empire)</li>
+                    </ul>
+                    <p><strong>5. COMPRENDRE LA CAUSE :</strong></p>
+                    <ul>
+                        <li><strong>Ennui :</strong> Le niveau est trop facile → Donner des défis</li>
+                        <li><strong>Frustration :</strong> Le niveau est trop dur → Accompagner davantage</li>
+                        <li><strong>Besoin d'attention :</strong> Manque de reconnaissance → Valoriser positivement</li>
+                        <li><strong>Problème externe :</strong> Soucis persos → Faire preuve d'empathie</li>
+                        <li><strong>Dynamique de groupe :</strong> Veut impressionner → Recadrer en privé</li>
+                    </ul>
+                    <div class="key-points">
+                        <strong><i class="fas fa-heart me-2"></i>Posture fondamentale :</strong>
+                        <p>
+                            L'important est de ne jamais entrer en conflit ouvert devant le groupe, mais de rester <strong>ferme 
+                            sur le cadre</strong> tout en cherchant à <strong>comprendre la cause</strong> du comportement. 
+                            Derrière un participant "perturbateur", il y a souvent un besoin non comblé.
+                        </p>
+                    </div>
+                    <div class="warning-box">
+                        <strong><i class="fas fa-shield-alt me-2"></i>Sécurité avant tout :</strong>
+                        <p>
+                            Si le comportement devient dangereux (violence physique, destruction de matériel), j'interviens 
+                            immédiatement et fermement. La sécurité du groupe passe avant tout. Dans ce cas, exclusion immédiate 
+                            et appel du responsable de structure.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+        </section>
+        
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer">
+        <div class="container">
+            <p class="mb-2">
+                <i class="fas fa-graduation-cap me-2"></i>
+                <strong>Guide de préparation REMN 2025 - MODE 83</strong>
+            </p>
+            <p class="mb-0">
+                <i class="fas fa-heart me-2"></i>
+                Créé pour votre réussite devant le jury
+            </p>
+        </div>
+    </div>
+    
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+        <button class="action-btn" onclick="window.print()" title="Imprimer">
+            <i class="fas fa-print"></i>
+        </button>
+        <button class="action-btn" onclick="expandAll()" title="Tout développer">
+            <i class="fas fa-expand"></i>
+        </button>
+        <button class="action-btn" onclick="collapseAll()" title="Tout réduire">
+            <i class="fas fa-compress"></i>
+        </button>
+        <button class="action-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Haut de page">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+    </div>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Toggle answer
+        function toggleAnswer(element) {
+            const card = element.closest('.question-card');
+            card.classList.toggle('active');
+        }
+        
+        // Expand all
+        function expandAll() {
+            document.querySelectorAll('.question-card').forEach(card => {
+                card.classList.add('active');
+            });
+        }
+        
+        // Collapse all
+        function collapseAll() {
+            document.querySelectorAll('.question-card').forEach(card => {
+                card.classList.remove('active');
+            });
+        }
+        
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 100;
+                    const targetPosition = target.offsetTop - offset;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Update active nav link
+                    document.querySelectorAll('.nav-categories .nav-link').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                }
+            });
+        });
+        
+        // Update active nav on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const scrollPos = window.scrollY + 150;
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                const sectionId = section.getAttribute('id');
+                
+                if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                    document.querySelectorAll('.nav-categories .nav-link').forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
